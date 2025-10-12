@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { supabase } from "@/lib/supabase";
 
 export default function Login() {
-  const { t } = useTranslation("common");
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
@@ -11,7 +11,7 @@ export default function Login() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    setMsg(error ? error.message : t("loginSuccess", { defaultValue: "Eingeloggt." }));
+    setMsg(error ? error.message : t("login", { defaultValue: "Eingeloggt." }));
   }
 
   return (
@@ -27,9 +27,7 @@ export default function Login() {
         />
       </label>
       <label className="block">
-        <span className="block text-sm font-medium">
-          {t("password", { defaultValue: "Passwort" })}
-        </span>
+        <span className="block text-sm font-medium">{t("password", { defaultValue: "Passwort" })}</span>
         <input
           required
           type="password"
@@ -38,8 +36,8 @@ export default function Login() {
           className="mt-1 w-full rounded-md border px-3 py-2"
         />
       </label>
-      <button className="w-full rounded-md bg-primary-600 px-3 py-2 font-semibold text-white hover:bg-primary-500">
-        {t("login")}
+      <button className="w-full rounded-md bg-blue-600 px-3 py-2 font-semibold text-white hover:bg-blue-700">
+        {t("login", { defaultValue: "Login" })}
       </button>
       {msg && (
         <p role="status" id="login-help" className="text-sm text-gray-700">

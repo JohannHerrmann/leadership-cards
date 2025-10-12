@@ -2,23 +2,20 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 
-// Namespaces minimal halten (common)
-await i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    fallbackLng: "de",
-    supportedLngs: ["de", "en"],
-    ns: ["common"],
-    defaultNS: "common",
-    detection: { order: ["querystring", "localStorage", "navigator"], caches: ["localStorage"] },
-    load: "languageOnly",
-    interpolation: { escapeValue: false },
-    resources: {
-      // Fallback-Inline-Resourcen (werden durch public/locales ersetzt, wenn verfügbar)
-      de: { common: { appTitle: "Leadership Cards", home: "Start", login: "Anmelden" } },
-      en: { common: { appTitle: "Leadership Cards", home: "Home", login: "Login" } },
-    },
-  });
+const resources = {
+  de: { translation: { hello: "Hallo", password: "Passwort", login: "Login" } },
+  en: { translation: { hello: "Hello", password: "Password", login: "Login" } }
+};
 
+if (!i18n.isInitialized) {
+  i18n
+    .use(initReactI18next)
+    .use(LanguageDetector)
+    .init({
+      resources,
+      fallbackLng: "de",
+      detection: { order: ["querystring", "localStorage", "navigator"], caches: ["localStorage"] },
+      interpolation: { escapeValue: false }
+    });
+}
 export default i18n;
