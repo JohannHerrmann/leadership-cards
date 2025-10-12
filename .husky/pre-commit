@@ -1,2 +1,2 @@
 #!/usr/bin/env sh
-npx -y lint-staged
+npx --yes lint-staged
