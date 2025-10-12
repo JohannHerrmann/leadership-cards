@@ -1,0 +1,15 @@
+{
+  "appTitle": "Leadership Cards",
+  "home": "Start",
+  "login": "Anmelden",
+  "password": "Passwort",
+  "language": "Sprache",
+  "welcome": "Willkommen! Bald kommt deine Tages-Karte.",
+  "header": "Seitenkopf",
+  "premium": "Premium",
+  "premiumBadge": "Premium-Abonnement aktiv",
+  "languageToggle": "Sprache umschalten",
+  "languageNames": { "de": "Deutsch", "en": "Englisch" },
+  "language": { "de": "Deutsch", "en": "Englisch" },
+  "userMenu": "Benutzermenü"
+}
