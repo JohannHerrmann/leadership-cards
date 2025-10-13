@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import Header from "@/components/Header";
+import { Header } from "@/components/layout/Header";
 import CookieBanner from "@/components/CookieBanner";
 
 export default function App() {
@@ -12,7 +12,7 @@ export default function App() {
       <main id="main" className="mx-auto max-w-5xl p-4">
         <Outlet />
       </main>
-      <CookieBanner />
+      {/* <CookieBanner /> */}
     </div>
   );
 }

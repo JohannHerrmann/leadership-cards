@@ -1,71 +1,55 @@
 // src/pages/Home.tsx
-import { useState, lazy, Suspense, useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { FlipCard } from "@/components/cards/FlipCard";
-import { Header } from "@/components/layout/Header";
+import { StatsRow, Stats } from "@/components/dashboard/StatsRow";
+import { DailyCard } from "@/components/dashboard/DailyCard";
 
-const CardModal = lazy(() => import("@/components/cards/CardModal"));
-
-type CardLite = {
-  id: string;
-  title: string;
-  theory: string;
-  practice: string;
-  category?: { name: string; premium?: boolean };
+// Mock data for demonstration purposes
+const mockStats: Stats = {
+  streak: 7,
+  cardsViewed: 23,
+  badges: 2,
 };
 
 export default function Home() {
   const { t, i18n } = useTranslation();
-  const [flipped, setFlipped] = useState(false);
-  const [showModal, setShowModal] = useState(false);
 
-  const card: CardLite = useMemo(
+  const card = useMemo(
     () => ({
       id: "demo-1",
       title: i18n.language.startsWith("de") ? "Aktives Zuhören" : "Active Listening",
       theory: i18n.language.startsWith("de")
-        ? "Aktives Zuhören bedeutet volle Aufmerksamkeit, Nachfragen und Zusammenfassen."
-        : "Active listening means full attention, probing questions, and summarizing.",
+        ? "Aktives Zuhören bedeutet, dem Gesprächspartner die volle Aufmerksamkeit zu schenken, um nicht nur die Worte, sondern auch die Emotionen dahinter zu verstehen."
+        : "Active listening means giving the speaker your full attention to understand not just the words, but the emotions behind them.",
       practice: i18n.language.startsWith("de")
-        ? "Heute: 70% Blickkontakt, nicht unterbrechen, am Ende paraphrasieren."
-        : "Today: 70% eye contact, no interruptions, paraphrase at the end.",
-      category: { name: "Leadership Basics", premium: false },
+        ? "Fassen Sie heute in einem Gespräch die Aussagen Ihres Gegenübers mit eigenen Worten zusammen, bevor Sie antworten. Fragen Sie: 'Habe ich das richtig verstanden, dass...?'"
+        : "In a conversation today, summarize what the other person said in your own words before you reply. Ask: 'Did I understand correctly that...?'",
+      category: { name: t("Leadership Basics") },
     }),
-    [i18n.language]
+    [i18n.language, t]
   );
 
+  const handleNextCard = () => {
+    // In a real app, this would trigger fetching the next card
+    alert("Fetching next card...");
+  };
+
   return (
-    <div className="min-h-dvh bg-gray-50 text-gray-900">
-      <Header user={{ name: "Matthias", tier: "premium" }} />
-      <main className="mx-auto max-w-screen-lg px-4 pt-6 pb-16">
-        <section aria-labelledby="daily" className="mb-8">
-          <h2 id="daily" className="text-lg font-semibold">
-            {t("hello")}
-          </h2>
-
-          <FlipCard
-            front={<div className="h-80 p-4">{card.theory}</div>}
-            back={<div className="h-80 p-4">{card.practice}</div>}
-            isFlipped={flipped}
-            onFlip={setFlipped}
-            className="bg-white"
-            aria-label="Daily Card"
-          />
-        </section>
-
-        <div className="mt-4 flex gap-2">
-          <button className="rounded-lg bg-blue-600 text-white px-4 py-2 text-sm" aria-label="Next">
-            Next
-          </button>
-          <button className="rounded-lg border px-4 py-2 text-sm" aria-label="Archive">
-            Archive
-          </button>
+    <div className="min-h-dvh bg-gray-100 text-gray-900">
+      <main className="mx-auto max-w-screen-lg px-4 pt-8 pb-20 md:px-8">
+        {/* Gamified Stats Row */}
+        <div className="mb-8">
+          <StatsRow stats={mockStats} />
         </div>
-      </main>
 
-      <Suspense fallback={null}>
-        {showModal && <CardModal cardId={card.id} onClose={() => setShowModal(false)} />}
-      </Suspense>
+        {/* Daily Card Section */}
+        <section aria-labelledby="daily-card-title">
+          <h2 id="daily-card-title" className="sr-only">
+            {t("Your Daily Leadership Card")}
+          </h2>
+          <DailyCard card={card} onNextCard={handleNextCard} />
+        </section>
+      </main>
     </div>
   );
 }
