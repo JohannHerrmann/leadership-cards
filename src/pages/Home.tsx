@@ -12,7 +12,7 @@ const mockStats: Stats = {
 };
 
 export default function Home() {
-  const { t, i18n } = useTranslation.useTranslation();
+  const { t, i18n } = useTranslation();
 
   const card = useMemo(
     () => ({

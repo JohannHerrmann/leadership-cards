@@ -3,8 +3,8 @@ import useTranslation from "react-i18next";
 import { supabase } from "@/lib/supabase";
 
 export default function Login() {
-  const { t } = useTranslation().useTranslation();
-  const [email, setEmail] = useState("");
+  const { t } = useTranslation("common");
+    const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
 

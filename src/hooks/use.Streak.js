@@ -1,6 +1,7 @@
+// src/hooks/use.Streak.js
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { supabase } from "../lib/supabase";
-import { useAuth } from "./useAuth";
+import { supabase } from "@/lib/supabase";
+import { useAuth } from "@/hooks/useAuth";
 export function useStreak() {
     const { userId, loading } = useAuth();
     const qc = useQueryClient();
