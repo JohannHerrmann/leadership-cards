@@ -1,6 +1,6 @@
 // src/components/dashboard/DailyCard.tsx
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import useTranslation from "react-i18next";
 import { ArrowRight, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils";
 

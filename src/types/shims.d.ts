@@ -6,6 +6,10 @@ declare module "react-i18next" {
     export * from "react-i18next/dist/types";
     import * as m from "react-i18next";
     export default m;
+
+  export function useTranslation(): { t: any; i18n: any; } {
+    throw new Error("Function not implemented.");
+  }
   }
   
   declare module "i18next-browser-languagedetector" {

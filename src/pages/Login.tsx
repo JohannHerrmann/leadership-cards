@@ -1,9 +1,9 @@
 import { FormEvent, useState } from "react";
-import { useTranslation } from "react-i18next";
+import useTranslation from "react-i18next";
 import { supabase } from "@/lib/supabase";
 
 export default function Login() {
-  const { t } = useTranslation();
+  const { t } = useTranslation().useTranslation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [msg, setMsg] = useState<string | null>(null);

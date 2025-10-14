@@ -1,4 +1,4 @@
-import { useStreak } from "../../hooks/useStreak";
+import { useStreak } from "@/hooks/useStreak";
 
 export default function StreakDisplay() {
   const { streak, isLoading } = useStreak();
