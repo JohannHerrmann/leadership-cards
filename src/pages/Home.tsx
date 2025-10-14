@@ -1,6 +1,6 @@
 // src/pages/Home.tsx
 import { useMemo } from "react";
-import useTranslation from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { StatsRow, Stats } from "@/components/dashboard/StatsRow";
 import { DailyCard } from "@/components/dashboard/DailyCard";
 

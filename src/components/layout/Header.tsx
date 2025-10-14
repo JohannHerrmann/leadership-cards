@@ -1,6 +1,6 @@
 // components/layout/Header.tsx
 import { memo, useCallback } from "react";
-import useTranslation from "react-i18next";
+import { useTranslation } from "react-i18next";
 
 type HeaderProps = {
   user?: { name?: string; tier?: "free" | "premium" };
