@@ -1,0 +1,30 @@
+// FILE: public/locales/de/common.json
+{
+  "common": { "next": "Weiter" },
+  "auth": {
+    "loginTitle": "Anmelden",
+    "registerTitle": "Registrieren",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "createAccount": "Konto erstellen",
+    "forgotPassword": "Passwort vergessen?",
+    "noAccount": "Noch kein Konto?",
+    "haveAccount": "Schon ein Konto?",
+    "checkInbox": "Bitte bestätige deine E-Mail. Schau in dein Postfach.",
+    "resetTitle": "Passwort zurücksetzen",
+    "resetSent": "Falls es ein Konto gibt: E-Mail zum Zurücksetzen gesendet.",
+    "sendReset": "Reset-Link senden",
+    "logout": "Abmelden"
+    
+  },
+  "onboarding": {
+    "welcomeTitle": "Willkommen!",
+    "welcomeBody": "In wenigen Schritten bist du startklar. Du erhältst täglich eine Lernkarte mit Praxis-Tipp.",
+    "languageTitle": "Sprache wählen",
+    "startTitle": "Los geht’s",
+    "startBody": "Du kannst die Sprache später in den Einstellungen ändern.",
+    "go": "Zur App"
+  }
+}

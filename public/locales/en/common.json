@@ -1,0 +1,29 @@
+// FILE: public/locales/en/common.json
+{
+  "common": { "next": "Next" },
+  "auth": {
+    "loginTitle": "Sign in",
+    "registerTitle": "Sign up",
+    "email": "Email",
+    "password": "Password",
+    "login": "Sign in",
+    "register": "Sign up",
+    "createAccount": "Create account",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "checkInbox": "Please confirm your email. Check your inbox.",
+    "resetTitle": "Reset password",
+    "resetSent": "If the account exists: reset email sent.",
+    "sendReset": "Send reset link",
+    "logout": "Logout"
+  },
+  "onboarding": {
+    "welcomeTitle": "Welcome!",
+    "welcomeBody": "A few steps and you are ready. You will receive a daily learning card with a practical tip.",
+    "languageTitle": "Choose your language",
+    "startTitle": "You're all set",
+    "startBody": "You can change the language later in settings.",
+    "go": "Go to app"
+  }
+}

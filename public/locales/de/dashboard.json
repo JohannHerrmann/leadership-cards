@@ -1,0 +1,18 @@
+{
+  "stats": "Statistiken",
+  "streak": "Streak",
+  "cardsViewed": "Gesehene Karten",
+  "badges": "Abzeichen",
+  "dailyCard": "Tageskarte",
+  "openInModal": "In Modal öffnen",
+  "front": "Theorie",
+  "back": "Praxis",
+  "practice": "Praxis-Tipp",
+  "practiceTip": "Praxis-Tipp",
+  "showPractice": "Praxis anzeigen",
+  "showTheory": "Theorie anzeigen",
+  "cardCount": "Karte {{index}}/{{total}}",
+  "tapToFlip": "Tipp: Karte anklicken oder Enter/Leertaste drücken zum Flippen.",
+  "nextCard": "Nächste Karte",
+  "goToArchive": "Zum Archiv"
+}
